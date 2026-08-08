@@ -1,36 +1,64 @@
 # =========================
 # Python cache & compiled
 # =========================
+
 __pycache__/
-*.pyc
+*.py[cod]
 *.pyo
 *.pyd
 
 # =========================
 # Virtual environments
 # =========================
+
 venv/
-.env/
-.env.local/
+.venv/
+env/
+
+# =========================
+# Environment / secrets
+# =========================
+
+.env
+.env.*
+!.env.example
 
 # =========================
 # IDE / Editor settings
 # =========================
+
 .vscode/
 .idea/
 
 # =========================
 # OS generated files
 # =========================
+
 .DS_Store
 Thumbs.db
 
 # =========================
 # Matplotlib cache
 # =========================
+
 .matplotlib/
 
 # =========================
 # Logs
 # =========================
+
 *.log
+
+# =========================
+# Testing / coverage
+# =========================
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Temporary files
+# =========================
+
+tempCodeRunnerFile.py
