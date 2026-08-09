@@ -144,3 +144,56 @@ def decision_summary(stats):
             "Neutral",
             "No strong directional bias"
         )
+
+def compare_stocks(stock_data):
+    """
+    Compare stocks using already-fetched market data.
+
+    Parameters
+    ----------
+    stock_data : list
+        List of tuples containing:
+        (normalized_symbol, DataFrame)
+
+    Returns
+    -------
+    pandas.DataFrame
+        Comparison metrics for the supplied stocks.
+    """
+
+    rows = []
+
+    for symbol, data in stock_data:
+
+        if data.empty:
+            continue
+
+        data = data.copy()
+
+        data["Returns"] = data["Close"].pct_change()
+
+        rows.append(
+            {
+                "Stock": symbol.replace(".NS", ""),
+                "Total Return (%)": round(
+                    (
+                        data["Close"].iloc[-1]
+                        / data["Close"].iloc[0]
+                        - 1
+                    ) * 100,
+                    2
+                ),
+                "Volatility (%)": round(
+                    data["Returns"].std()
+                    * (252 ** 0.5)
+                    * 100,
+                    2
+                ),
+                "Last Price (₹)": round(
+                    data["Close"].iloc[-1],
+                    2
+                )
+            }
+        )
+
+    return pd.DataFrame(rows)
